@@ -2848,7 +2848,7 @@ priv fn check_ui_idioms(
             for post in func.post { ui_walk_root(subject, mut ctx, post, synthetic, mut budget, mut cand_pool, mut out) }
             ui_walk_root(subject, mut ctx, func.body, synthetic, mut budget, mut cand_pool, mut out)
         }
-        blood.DefKind.Const { value, .. } => {
+        blood.DefKind.Const { value, .. } | blood.DefKind.Static { init: .Some(value), .. } => {
             ui_walk_root(subject, mut ctx, value, synthetic, mut budget, mut cand_pool, mut out)
         }
         blood.DefKind.Impl { ops, derive_site, .. } => {

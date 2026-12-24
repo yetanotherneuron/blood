@@ -216,6 +216,7 @@ priv fn not_a_trait_node(node: blood.SigNode, name: str, subject: str, at: blood
         .Refined => "is a refined type"
         .Fn => "is a function"
         .Const => "is a constant"
+        .Static => "is a static"
         .Service => "is a service"
         .Layer => "is a layer"
         .Bundle => "is a bundle"
